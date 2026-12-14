@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --color-beige: #eeebd0;
+  --color-powder-blush: #ebb3a9;
+  --color-petal-rouge: #e87ea1;
+  --color-vibrant-coral: #e86252;
+  --color-neon-pink: #ee2677;
+  --color-neon-pink-dark: #bd175b;
+  --color-clover-ink: #2b1720;
+  --color-clover-muted: #4f2d39;
+  --color-clover-border: #ead9d2;
+  --color-clover-danger: #a92e35;
+  --color-clover-success: #a92f60;
+  --color-clover-plum: #69243f;
+  --color-clover-plum-dark: #3f2931;
+
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-brand: "Macondo", cursive;
+
+  --shadow-clover-sm: 0 2px 8px rgba(112, 45, 68, 0.1);
+  --shadow-clover-md: 0 10px 28px rgba(112, 45, 68, 0.16);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-petal-rouge);
+    color: var(--color-clover-ink);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: var(--color-beige);
+    color: var(--color-clover-ink);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #5b3442;
+    opacity: 1;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid rgba(238, 38, 119, 0.32);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes countPop {
+  0% {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.bg-sidebar-gradient {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(238, 38, 119, 0.42), transparent 22rem),
+    linear-gradient(180deg, #69243f 0%, #3f2931 100%);
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(135deg, #e86252, #ee2677);
+}
+
+.bg-brand-gradient-hover:hover:not(:disabled) {
+  background: linear-gradient(135deg, #cf4537, #c91864);
+}
+
+.bg-recommendation-hero {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(238, 235, 208, 0.25), transparent 34%),
+    linear-gradient(135deg, #b72c65 0%, #e86252 52%, #e87ea1 100%);
+  background-size: 200% 200%;
+  animation: shimmer 8s ease infinite;
+}
+
+.bg-login-backdrop {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(238, 235, 208, 0.45), transparent 26rem),
+    #e87ea1;
+}
+
+.animate-modal-enter {
+  animation: modalEnter 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.animate-count-pop {
+  animation: countPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-row-enter {
+  animation: fadeSlideUp 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.clover-scrollbar {
+  scrollbar-color: #b8b1eb #f3f1ff;
+  scrollbar-width: thin;
+}
+
+.clover-scrollbar::-webkit-scrollbar {
+  height: 10px;
+  width: 8px;
+}
+
+.clover-scrollbar::-webkit-scrollbar-track {
+  background: #f3f1ff;
+  border-radius: 999px;
+}
+
+.clover-scrollbar::-webkit-scrollbar-thumb {
+  background: #b8b1eb;
+  border: 2px solid #f3f1ff;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
