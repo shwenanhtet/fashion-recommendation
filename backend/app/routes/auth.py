@@ -58,7 +58,12 @@ async def login(payload: LoginRequest, response: Response):
     token = create_access_token(user)
     _set_auth_cookie(response, token)
 
-    return AuthResponse(message="Login successful", user=user)
+    return AuthResponse(
+        message="Login successful",
+        user=user,
+        access_token=token,
+        token_type="bearer",
+    )
 
 
 @router.post("/logout")

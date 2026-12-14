@@ -7,7 +7,13 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { apiFetch, apiJson, setUnauthorizedHandler } from '../api/client';
+import {
+  apiFetch,
+  apiJson,
+  clearStoredAuthToken,
+  setStoredAuthToken,
+  setUnauthorizedHandler,
+} from '../api/client';
 import type { AdminUser, AuthResponse, SessionResponse } from '../types/api';
 
 interface AuthContextValue {
@@ -30,6 +36,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         skipUnauthorizedRedirect: true,
       });
       const currentUser = data.authenticated && data.user ? data.user : null;
+      if (!currentUser) {
+        clearStoredAuthToken();
+      }
       setUser(currentUser);
       return currentUser;
     } catch {
@@ -42,6 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setUnauthorizedHandler(() => {
+      clearStoredAuthToken();
       setUser(null);
     });
     return () => setUnauthorizedHandler(null);
@@ -58,6 +68,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       { username, password },
       { skipUnauthorizedRedirect: true },
     );
+    if (response.access_token) {
+      setStoredAuthToken(response.access_token);
+    }
     setUser(response.user);
     return response.user;
   }, []);
@@ -68,6 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         skipUnauthorizedRedirect: true,
       });
     } finally {
+      clearStoredAuthToken();
       setUser(null);
     }
   }, []);

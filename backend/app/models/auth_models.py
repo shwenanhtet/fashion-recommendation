@@ -1,4 +1,3 @@
-from datetime import datetime
 from typing import Optional
 
 from pydantic import BaseModel, Field
@@ -17,3 +16,5 @@ class AdminUser(BaseModel):
 class AuthResponse(BaseModel):
     message: str
     user: AdminUser
+    access_token: Optional[str] = None
+    token_type: str = "bearer"

@@ -11,6 +11,8 @@ export interface SessionResponse {
 export interface AuthResponse {
   message: string;
   user: AdminUser;
+  access_token?: string | null;
+  token_type?: string;
 }
 
 export interface DashboardSummary {

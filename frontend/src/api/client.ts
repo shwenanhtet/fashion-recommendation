@@ -1,4 +1,40 @@
-const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+const AUTH_TOKEN_STORAGE_KEY = 'pink_clover_access_token';
+
+export function normalizeApiOrigin(rawOrigin?: string): string {
+  const trimmed = (rawOrigin || '').trim().replace(/\/+$/, '');
+  if (!trimmed) return '';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(trimmed)) {
+    return `http://${trimmed}`;
+  }
+  return `https://${trimmed}`;
+}
+
+const API_ORIGIN = normalizeApiOrigin(import.meta.env.VITE_API_BASE_URL);
+
+export function getStoredAuthToken(): string | null {
+  try {
+    return window.localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredAuthToken(token: string): void {
+  try {
+    window.localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
+export function clearStoredAuthToken(): void {
+  try {
+    window.localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
+  } catch {
+    // Ignore storage access errors
+  }
+}
 
 type UnauthorizedHandler = () => void;
 
@@ -62,13 +98,20 @@ export async function apiFetch<T>(
 ): Promise<T> {
   const { skipUnauthorizedRedirect = false, headers, ...rest } = options;
 
+  const requestHeaders = new Headers(headers);
+  const token = getStoredAuthToken();
+  if (token && !requestHeaders.has('Authorization')) {
+    requestHeaders.set('Authorization', `Bearer ${token}`);
+  }
+
   const response = await fetch(buildApiUrl(path), {
     ...rest,
-    headers,
+    headers: requestHeaders,
     credentials: 'include',
   });
 
   if (response.status === 401) {
+    clearStoredAuthToken();
     if (!skipUnauthorizedRedirect) {
       onUnauthorized?.();
     }
